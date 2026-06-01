@@ -1,0 +1,713 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>NADIAグループ セラピストアンケート</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+JP:wght@300;400;600&family=Noto+Sans+JP:wght@300;400;500;700&display=swap" rel="stylesheet">
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    background: #f8f7f4;
+    color: #1a1a1a;
+    font-family: 'Noto Sans JP', sans-serif;
+    font-weight: 400;
+    line-height: 1.9;
+    font-size: 15px;
+  }
+
+  .container {
+    max-width: 680px;
+    margin: 0 auto;
+    padding: 0 24px 80px;
+  }
+
+  .header {
+    background: #1a1a1a;
+    color: #fff;
+    text-align: center;
+    padding: 40px 24px 36px;
+    margin-bottom: 40px;
+  }
+
+  .header .badge {
+    display: inline-block;
+    background: #fff;
+    color: #1a1a1a;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 3px;
+    padding: 4px 18px;
+    margin-bottom: 16px;
+  }
+
+  .header h1 {
+    font-family: 'Noto Serif JP', serif;
+    font-size: 22px;
+    font-weight: 400;
+    letter-spacing: 2px;
+    margin-bottom: 10px;
+  }
+
+  .header p {
+    font-size: 12px;
+    color: #aaa;
+    line-height: 1.8;
+  }
+
+  .intro {
+    background: #fff;
+    border: 1px solid #e0e0e0;
+    border-left: 4px solid #1a1a1a;
+    padding: 20px 24px;
+    margin-bottom: 32px;
+    font-size: 13px;
+    color: #444;
+    line-height: 1.9;
+  }
+
+  .question-block {
+    background: #fff;
+    border: 1px solid #e0e0e0;
+    padding: 24px 28px;
+    margin-bottom: 20px;
+  }
+
+  .question-num {
+    font-size: 10px;
+    letter-spacing: 3px;
+    color: #999;
+    margin-bottom: 6px;
+    font-weight: 700;
+  }
+
+  .question-title {
+    font-size: 15px;
+    font-weight: 700;
+    color: #1a1a1a;
+    margin-bottom: 16px;
+    line-height: 1.6;
+  }
+
+  .question-sub {
+    font-size: 12px;
+    color: #888;
+    margin-bottom: 16px;
+  }
+
+  /* チェックボックス */
+  .check-group {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .check-label {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    cursor: pointer;
+    padding: 10px 14px;
+    border: 1px solid #e8e8e8;
+    transition: background 0.2s;
+  }
+
+  .check-label:hover {
+    background: #f8f8f8;
+  }
+
+  .check-label input[type="checkbox"],
+  .check-label input[type="radio"] {
+    width: 18px;
+    height: 18px;
+    flex-shrink: 0;
+    margin-top: 2px;
+    accent-color: #1a1a1a;
+  }
+
+  .check-label span {
+    font-size: 13px;
+    color: #333;
+    line-height: 1.6;
+  }
+
+  /* テキストエリア */
+  .textarea-field {
+    width: 100%;
+    border: 1px solid #ddd;
+    padding: 14px 16px;
+    font-size: 13px;
+    font-family: 'Noto Sans JP', sans-serif;
+    color: #1a1a1a;
+    line-height: 1.8;
+    resize: vertical;
+    min-height: 100px;
+    background: #fafafa;
+  }
+
+  .textarea-field:focus {
+    outline: none;
+    border-color: #1a1a1a;
+    background: #fff;
+  }
+
+  /* スケール評価 */
+  .scale-group {
+    display: flex;
+    gap: 8px;
+    align-items: center;
+    flex-wrap: wrap;
+    margin-top: 8px;
+  }
+
+  .scale-label-text {
+    font-size: 11px;
+    color: #999;
+    min-width: 60px;
+  }
+
+  .scale-label-text.right {
+    text-align: right;
+  }
+
+  .scale-options {
+    display: flex;
+    gap: 6px;
+    flex: 1;
+    justify-content: center;
+  }
+
+  .scale-option {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 4px;
+  }
+
+  .scale-option input[type="radio"] {
+    width: 20px;
+    height: 20px;
+    accent-color: #1a1a1a;
+  }
+
+  .scale-option span {
+    font-size: 12px;
+    color: #666;
+  }
+
+  /* セクションタイトル */
+  .section-divider {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    margin: 36px 0 20px;
+  }
+
+  .section-divider-line {
+    flex: 1;
+    height: 1px;
+    background: #ddd;
+  }
+
+  .section-divider-text {
+    font-size: 11px;
+    letter-spacing: 3px;
+    color: #999;
+    white-space: nowrap;
+  }
+
+  /* 送信ボタン */
+  .submit-area {
+    text-align: center;
+    margin-top: 40px;
+  }
+
+  .submit-note {
+    font-size: 12px;
+    color: #999;
+    margin-bottom: 20px;
+    line-height: 1.8;
+  }
+
+  .submit-btn {
+    background: #1a1a1a;
+    color: #fff;
+    border: none;
+    padding: 16px 48px;
+    font-size: 14px;
+    font-family: 'Noto Sans JP', sans-serif;
+    font-weight: 700;
+    letter-spacing: 2px;
+    cursor: pointer;
+    transition: opacity 0.2s;
+  }
+
+  .submit-btn:hover {
+    opacity: 0.8;
+  }
+
+  .submit-btn:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+  }
+
+  .footer {
+    text-align: center;
+    padding: 40px 0;
+    border-top: 1px solid #ddd;
+    margin-top: 60px;
+  }
+
+  .footer p {
+    font-size: 11px;
+    color: #bbb;
+    letter-spacing: 2px;
+  }
+
+  /* 送信完了メッセージ */
+  #success-message {
+    display: none;
+    background: #fff;
+    border: 1px solid #e0e0e0;
+    border-left: 4px solid #1a1a1a;
+    padding: 32px 28px;
+    text-align: center;
+    margin-top: 40px;
+  }
+
+  #success-message h2 {
+    font-family: 'Noto Serif JP', serif;
+    font-size: 20px;
+    font-weight: 400;
+    letter-spacing: 2px;
+    margin-bottom: 14px;
+  }
+
+  #success-message p {
+    font-size: 13px;
+    color: #666;
+    line-height: 1.9;
+  }
+
+  /* エラーメッセージ */
+  #error-message {
+    display: none;
+    background: #fff5f5;
+    border: 1px solid #fcc;
+    border-left: 4px solid #c00;
+    padding: 16px 20px;
+    margin-top: 20px;
+    font-size: 13px;
+    color: #c00;
+    text-align: center;
+  }
+
+  /* 送信中スピナー */
+  .sending-text {
+    display: none;
+    font-size: 13px;
+    color: #999;
+    margin-top: 12px;
+  }
+
+  @media (max-width: 600px) {
+    .scale-group { flex-direction: column; align-items: flex-start; }
+    .scale-options { justify-content: flex-start; }
+  }
+</style>
+</head>
+<body>
+
+<div class="header">
+  <div class="badge">FEEDBACK FORM</div>
+  <h1>セラピストアンケート<br>初級編マニュアルについて</h1>
+  <p>マニュアルを読んで、実際に施術をした後に<br>答えてください。正直な意見を聞かせてください。</p>
+</div>
+
+<div class="container">
+
+  <div class="intro">
+    このアンケートはより良いマニュアルを作るために行っています。正解・不正解はありません。感じたことをそのまま書いてください。回答は5〜10分程度で終わります。
+  </div>
+
+  <form id="anketo-form">
+
+  <!-- セクション1：マニュアルについて -->
+  <div class="section-divider">
+    <div class="section-divider-line"></div>
+    <div class="section-divider-text">SECTION 01 ── マニュアルについて</div>
+    <div class="section-divider-line"></div>
+  </div>
+
+  <div class="question-block">
+    <div class="question-num">Q 01</div>
+    <div class="question-title">マニュアルを読んで、全体的にどう感じましたか？</div>
+    <div class="check-group">
+      <label class="check-label">
+        <input type="radio" name="q01" value="分かりやすかった">
+        <span>分かりやすかった</span>
+      </label>
+      <label class="check-label">
+        <input type="radio" name="q01" value="だいたい分かったが、難しい部分もあった">
+        <span>だいたい分かったが、難しい部分もあった</span>
+      </label>
+      <label class="check-label">
+        <input type="radio" name="q01" value="難しかった・よく分からない部分が多かった">
+        <span>難しかった・よく分からない部分が多かった</span>
+      </label>
+      <label class="check-label">
+        <input type="radio" name="q01" value="まだあまり読めていない">
+        <span>まだあまり読めていない</span>
+      </label>
+    </div>
+  </div>
+
+  <div class="question-block">
+    <div class="question-num">Q 02</div>
+    <div class="question-title">マニュアルの中で、特に「役に立った」と感じた部分はどこですか？</div>
+    <div class="question-sub">当てはまるものをすべて選んでください</div>
+    <div class="check-group">
+      <label class="check-label">
+        <input type="checkbox" name="q02" value="NADIAの3ナイ（ルールの説明）">
+        <span>NADIAの3ナイ（ルールの説明）</span>
+      </label>
+      <label class="check-label">
+        <input type="checkbox" name="q02" value="身だしなみ・声・敬語について">
+        <span>身だしなみ・声・敬語について</span>
+      </label>
+      <label class="check-label">
+        <input type="checkbox" name="q02" value="エステとマッサージの違い（面と点）">
+        <span>エステとマッサージの違い（面と点）</span>
+      </label>
+      <label class="check-label">
+        <input type="checkbox" name="q02" value="60分コースの時間配分">
+        <span>60分コースの時間配分</span>
+      </label>
+      <label class="check-label">
+        <input type="checkbox" name="q02" value="施術の流れ（入室〜フィニッシュ）">
+        <span>施術の流れ（入室〜フィニッシュ）</span>
+      </label>
+      <label class="check-label">
+        <input type="checkbox" name="q02" value="密着についての説明">
+        <span>密着についての説明</span>
+      </label>
+      <label class="check-label">
+        <input type="checkbox" name="q02" value="自己チェックリスト">
+        <span>自己チェックリスト</span>
+      </label>
+    </div>
+  </div>
+
+  <div class="question-block">
+    <div class="question-num">Q 03</div>
+    <div class="question-title">マニュアルの中で「よく分からなかった」「もっと詳しく知りたい」と感じた部分はどこですか？</div>
+    <div class="question-sub">当てはまるものをすべて選んでください</div>
+    <div class="check-group">
+      <label class="check-label">
+        <input type="checkbox" name="q03" value="エステとマッサージの違い（面と点）">
+        <span>エステとマッサージの違い（面と点）</span>
+      </label>
+      <label class="check-label">
+        <input type="checkbox" name="q03" value="鼠径部エステの具体的なやり方">
+        <span>鼠径部エステの具体的なやり方</span>
+      </label>
+      <label class="check-label">
+        <input type="checkbox" name="q03" value="密着の仕方・体勢">
+        <span>密着の仕方・体勢</span>
+      </label>
+      <label class="check-label">
+        <input type="checkbox" name="q03" value="添い寝・手コキの体勢・やり方">
+        <span>添い寝・手コキの体勢・やり方</span>
+      </label>
+      <label class="check-label">
+        <input type="checkbox" name="q03" value="お客様との会話の仕方">
+        <span>お客様との会話の仕方</span>
+      </label>
+      <label class="check-label">
+        <input type="checkbox" name="q03" value="時間配分のペース感">
+        <span>時間配分のペース感</span>
+      </label>
+      <label class="check-label">
+        <input type="checkbox" name="q03" value="見送りの仕方">
+        <span>見送りの仕方</span>
+      </label>
+      <label class="check-label">
+        <input type="checkbox" name="q03" value="その他">
+        <span>その他（下の自由記述に書いてください）</span>
+      </label>
+    </div>
+  </div>
+
+  <!-- セクション2：実際の施術について -->
+  <div class="section-divider">
+    <div class="section-divider-line"></div>
+    <div class="section-divider-text">SECTION 02 ── 実際の施術について</div>
+    <div class="section-divider-line"></div>
+  </div>
+
+  <div class="question-block">
+    <div class="question-num">Q 04</div>
+    <div class="question-title">実際に施術をやってみて、一番難しいと感じた部分はどこですか？</div>
+    <div class="check-group">
+      <label class="check-label">
+        <input type="radio" name="q04" value="鼠径部エステ（場所・動き・力加減）">
+        <span>鼠径部エステ（場所・動き・力加減）</span>
+      </label>
+      <label class="check-label">
+        <input type="radio" name="q04" value="密着すること（体が離れてしまう）">
+        <span>密着すること（体が離れてしまう）</span>
+      </label>
+      <label class="check-label">
+        <input type="radio" name="q04" value="手コキの動き・力加減">
+        <span>手コキの動き・力加減</span>
+      </label>
+      <label class="check-label">
+        <input type="radio" name="q04" value="お客様との会話・雰囲気作り">
+        <span>お客様との会話・雰囲気作り</span>
+      </label>
+      <label class="check-label">
+        <input type="radio" name="q04" value="時間配分・ペース管理">
+        <span>時間配分・ペース管理</span>
+      </label>
+      <label class="check-label">
+        <input type="radio" name="q04" value="お客様の服を脱がせる・見送りなどの立ち振る舞い">
+        <span>お客様の服を脱がせる・見送りなどの立ち振る舞い</span>
+      </label>
+      <label class="check-label">
+        <input type="radio" name="q04" value="その他">
+        <span>その他（下の自由記述に書いてください）</span>
+      </label>
+    </div>
+  </div>
+
+  <div class="question-block">
+    <div class="question-num">Q 05</div>
+    <div class="question-title">施術中、お客様の反応を見て「うまくいった」と感じた瞬間はありましたか？</div>
+    <div class="check-group">
+      <label class="check-label">
+        <input type="radio" name="q05" value="あった">
+        <span>あった（どんな場面か下に書いてください）</span>
+      </label>
+      <label class="check-label">
+        <input type="radio" name="q05" value="あまりなかった">
+        <span>あまりなかった</span>
+      </label>
+      <label class="check-label">
+        <input type="radio" name="q05" value="よく分からなかった">
+        <span>よく分からなかった</span>
+      </label>
+    </div>
+    <textarea id="q05_detail" class="textarea-field" style="margin-top:14px;" placeholder="どんな場面でしたか？（任意）"></textarea>
+  </div>
+
+  <div class="question-block">
+    <div class="question-num">Q 06</div>
+    <div class="question-title">お客様との会話について、困ったことや不安に感じたことはありましたか？</div>
+    <div class="check-group">
+      <label class="check-label">
+        <input type="checkbox" name="q06" value="何を話せばいいか分からなかった">
+        <span>何を話せばいいか分からなかった</span>
+      </label>
+      <label class="check-label">
+        <input type="checkbox" name="q06" value="沈黙が続いて気まずかった">
+        <span>沈黙が続いて気まずかった</span>
+      </label>
+      <label class="check-label">
+        <input type="checkbox" name="q06" value="お客様の話をどう広げればいいか分からなかった">
+        <span>お客様の話をどう広げればいいか分からなかった</span>
+      </label>
+      <label class="check-label">
+        <input type="checkbox" name="q06" value="自分のことをどこまで話していいか分からなかった">
+        <span>自分のことをどこまで話していいか分からなかった</span>
+      </label>
+      <label class="check-label">
+        <input type="checkbox" name="q06" value="特に困らなかった">
+        <span>特に困らなかった</span>
+      </label>
+    </div>
+  </div>
+
+  <!-- セクション3：自分自身について -->
+  <div class="section-divider">
+    <div class="section-divider-line"></div>
+    <div class="section-divider-text">SECTION 03 ── 自分自身について</div>
+    <div class="section-divider-line"></div>
+  </div>
+
+  <div class="question-block">
+    <div class="question-num">Q 07</div>
+    <div class="question-title">自分はどちらのタイプだと思いますか？</div>
+    <div class="check-group">
+      <label class="check-label">
+        <input type="radio" name="q07" value="密着・癒し系（温かみで包み込むタイプ）">
+        <span>密着・癒し系（温かみで包み込むタイプ）</span>
+      </label>
+      <label class="check-label">
+        <input type="radio" name="q07" value="Sっ気・小悪魔系（翻弄するタイプ）">
+        <span>Sっ気・小悪魔系（翻弄するタイプ）</span>
+      </label>
+      <label class="check-label">
+        <input type="radio" name="q07" value="どちらか分からない">
+        <span>どちらか分からない</span>
+      </label>
+      <label class="check-label">
+        <input type="radio" name="q07" value="両方できると思う">
+        <span>両方できると思う</span>
+      </label>
+    </div>
+  </div>
+
+  <div class="question-block">
+    <div class="question-num">Q 08</div>
+    <div class="question-title">今後、特に伸ばしたいと思っているスキルを教えてください。</div>
+    <div class="question-sub">当てはまるものをすべて選んでください</div>
+    <div class="check-group">
+      <label class="check-label">
+        <input type="checkbox" name="q08" value="鼠径部エステの技術">
+        <span>鼠径部エステの技術</span>
+      </label>
+      <label class="check-label">
+        <input type="checkbox" name="q08" value="密着・体の使い方">
+        <span>密着・体の使い方</span>
+      </label>
+      <label class="check-label">
+        <input type="checkbox" name="q08" value="手コキの技術">
+        <span>手コキの技術</span>
+      </label>
+      <label class="check-label">
+        <input type="checkbox" name="q08" value="会話・トーク力">
+        <span>会話・トーク力</span>
+      </label>
+      <label class="check-label">
+        <input type="checkbox" name="q08" value="雰囲気・ムード作り">
+        <span>雰囲気・ムード作り</span>
+      </label>
+      <label class="check-label">
+        <input type="checkbox" name="q08" value="本指名を取るための接客">
+        <span>本指名を取るための接客</span>
+      </label>
+      <label class="check-label">
+        <input type="checkbox" name="q08" value="稼ぎを増やすための行動全般">
+        <span>稼ぎを増やすための行動全般</span>
+      </label>
+    </div>
+  </div>
+
+  <!-- セクション4：自由記述 -->
+  <div class="section-divider">
+    <div class="section-divider-line"></div>
+    <div class="section-divider-text">SECTION 04 ── 自由記述</div>
+    <div class="section-divider-line"></div>
+  </div>
+
+  <div class="question-block">
+    <div class="question-num">Q 09</div>
+    <div class="question-title">マニュアルに書いてほしかったこと・次のマニュアルで知りたいことを教えてください。</div>
+    <textarea id="q09" class="textarea-field" placeholder="例：お客様への断り方、こういうお客様が来た時どうすればいいか、など何でも"></textarea>
+  </div>
+
+  <div class="question-block">
+    <div class="question-num">Q 10</div>
+    <div class="question-title">施術中や接客中に「こういう時どうすればよかったのか」と思った場面があれば教えてください。</div>
+    <textarea id="q10" class="textarea-field" placeholder="具体的なエピソードがあれば書いてください（任意）"></textarea>
+  </div>
+
+  <div class="question-block">
+    <div class="question-num">Q 11</div>
+    <div class="question-title">その他、何でも自由に書いてください。</div>
+    <textarea id="q11" class="textarea-field" placeholder="感想・要望・聞いてみたいこと、何でもOKです"></textarea>
+  </div>
+
+  <div class="submit-area">
+    <p class="submit-note">回答が終わったら、下のボタンを押して送信してください。<br>自動的に集計されます。</p>
+    <button type="submit" class="submit-btn" id="submit-btn">アンケートを送信する</button>
+    <p class="sending-text" id="sending-text">送信中です。しばらくお待ちください...</p>
+  </div>
+
+  </form>
+
+  <!-- 送信完了メッセージ（送信後に表示） -->
+  <div id="success-message">
+    <h2>ご回答ありがとうございました</h2>
+    <p>アンケートが正常に送信されました。<br>あなたの意見がより良いマニュアル作りに役立てられます。</p>
+  </div>
+
+  <!-- エラーメッセージ -->
+  <div id="error-message">
+    送信に失敗しました。もう一度お試しいただくか、スタッフにご連絡ください。
+  </div>
+
+  <div class="footer">
+    <p>NADIA GROUP — INTERNAL USE ONLY — 2026</p>
+  </div>
+
+</div>
+
+<script>
+  var GAS_URL = "https://script.google.com/macros/s/AKfycbxGwJcqlSIQtcxsTpJDXgKLrtEN09l02MpcpSx7AaqsQrOQ9F5QPzvXp0D76tRND9rL/exec";
+
+  document.getElementById("anketo-form").addEventListener("submit", function(e) {
+    e.preventDefault();
+
+    var btn = document.getElementById("submit-btn");
+    var sendingText = document.getElementById("sending-text");
+
+    btn.disabled = true;
+    sendingText.style.display = "block";
+    document.getElementById("error-message").style.display = "none";
+
+    // フォームデータの収集
+    var data = {};
+
+    // ラジオボタン（単一選択）
+    ["q01", "q04", "q05", "q07"].forEach(function(name) {
+      var el = document.querySelector('input[name="' + name + '"]:checked');
+      data[name] = el ? el.value : "";
+    });
+
+    // チェックボックス（複数選択）
+    ["q02", "q03", "q06", "q08"].forEach(function(name) {
+      var checked = document.querySelectorAll('input[name="' + name + '"]:checked');
+      data[name] = Array.from(checked).map(function(el) { return el.value; });
+    });
+
+    // テキストエリア
+    data["q05_detail"] = document.getElementById("q05_detail").value;
+    data["q09"] = document.getElementById("q09").value;
+    data["q10"] = document.getElementById("q10").value;
+    data["q11"] = document.getElementById("q11").value;
+
+    // クエリパラメータに変換
+    var params = new URLSearchParams();
+    for (var key in data) {
+      if (Array.isArray(data[key])) {
+        data[key].forEach(function(v) { params.append(key, v); });
+      } else {
+        params.append(key, data[key]);
+      }
+    }
+
+    // no-cors モードでGASへ送信
+    // GASはリダイレクトを返すためレスポンスは読めないが、スプレッドシートへの記録は正常に行われる
+    fetch(GAS_URL + "?" + params.toString(), {
+      method: "GET",
+      mode: "no-cors"
+    })
+    .then(function() {
+      // no-corsではレスポンスが読めないため、送信完了とみなす
+      document.getElementById("anketo-form").style.display = "none";
+      document.getElementById("success-message").style.display = "block";
+      window.scrollTo(0, 0);
+    })
+    .catch(function(error) {
+      btn.disabled = false;
+      sendingText.style.display = "none";
+      document.getElementById("error-message").style.display = "block";
+      console.error("送信エラー:", error);
+    });
+  });
+</script>
+
+</body>
+</html>
